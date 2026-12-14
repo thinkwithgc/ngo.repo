@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 <style>
   /* ── PAGE-SPECIFIC ── */
@@ -161,6 +162,69 @@
     border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition);
   }
   .neft-copy-all:hover { background: rgba(255,255,255,0.14); color: white; }
+  .neft-row { align-items: center; }
+  .neft-row .neft-val { flex: 1; min-width: 0; word-break: normal; overflow-wrap: break-word; }
+  .row-copy {
+    flex-shrink: 0; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.16); font-family: var(--font-body);
+    font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 100px;
+    cursor: pointer; transition: var(--transition); min-height: 34px;
+  }
+  .row-copy:hover { background: rgba(255,255,255,0.2); color: white; }
+  .row-copy.dark { background: var(--blue-light); color: var(--blue); border-color: transparent; }
+  .row-copy.dark:hover { background: var(--blue); color: white; }
+  .step-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px;
+  }
+  .step-tag.step-2 { display: block; margin: 26px 0 8px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .step-tag.dark { color: var(--blue); }
+  .neft-note { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.65; }
+  .neft-note strong { color: white; }
+
+  /* ── DONOR DETAILS FORM ── */
+  .direct-form-card {
+    margin-top: 28px; background: var(--gray-50); border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg); padding: 36px; max-width: 760px; margin-left: auto; margin-right: auto;
+  }
+  .direct-form-h { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .direct-form-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+  .direct-form-card textarea.form-input { min-height: 72px; }
+  .direct-form-card .form-input[aria-invalid="true"], .direct-form-card .form-select[aria-invalid="true"] { border-color: var(--red); }
+  .field-err { color: #A11F38; font-size: 12px; font-weight: 500; margin-top: 6px; line-height: 1.45; }
+  .field-hint { font-size: 12px; color: var(--gray-600); line-height: 1.6; margin: -4px 0 16px; }
+  .consent-label { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-secondary); line-height: 1.6; cursor: pointer; }
+  .consent-label input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--blue); }
+  .consent-label a { color: var(--blue); font-weight: 600; }
+  .mode-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .mode-opt { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--navy); cursor: pointer; }
+  .direct-banner {
+    background: #FFF8E7; border: 1px solid #F5D87A; color: #916500;
+    border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 16px; font-size: 13px; line-height: 1.6;
+  }
+  .direct-banner.error { background: var(--red-light); border-color: var(--red-mid); color: #A11F38; }
+  .direct-done { text-align: center; padding: 12px 0 0; }
+  .direct-done .ref { font-family: 'Courier New', monospace; font-size: 17px; color: var(--navy); }
+  .upi-pay-grid { display: flex; gap: 24px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+  .upi-pay-grid img { background: white; border: 1px solid var(--gray-100); border-radius: var(--radius-md); padding: 8px; max-width: 100%; height: auto; }
+  .upi-id-line { font-family: 'Courier New', monospace; font-size: 15px; font-weight: 700; color: var(--navy); margin-top: 12px; word-break: break-all; }
+  .upi-choose {
+    background: var(--blue); color: white; border: none; font-family: var(--font-body);
+    font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: var(--radius-pill);
+    cursor: pointer; transition: var(--transition);
+  }
+  .upi-choose:hover { background: var(--blue-mid); }
+  .upi-open { display: block; text-decoration: none; text-align: center; }
+  .utr-form { text-align: left; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--gray-100); }
+  .direct-form-card [hidden] { display: none !important; }
+  @media (max-width: 640px) {
+    .direct-form-card { padding: 24px 18px; }
+    .direct-form-card .form-row { grid-template-columns: 1fr; gap: 0; }
+    .neft-card { padding: 24px 18px; }
+    .neft-row { flex-wrap: wrap; }
+    .neft-key { width: 100%; }
+    .neft-row .neft-val { text-align: left; }
+  }
 
   /* ── 80G BENEFIT ── */
   .tax-section { background: var(--blue); padding: 64px 0; }
@@ -251,6 +315,196 @@
   </div>
 </section>
 
+<!-- DIRECT TRANSFER -->
+<section class="section transfer-section" id="direct-transfer">
+  <div id="direct"></div>
+  <div class="section-inner">
+    <div class="section-label">Direct Transfer</div>
+    <h2 class="section-h">Prefer to give straight to the trust?</h2>
+    <p class="section-sub">Three steps, no email needed. Add our account as a beneficiary, transfer any amount, then tell us who you are so we can issue your 80G receipt and file your donation correctly.</p>
+
+    <div class="transfer-grid">
+
+      <!-- Step 1 + 2: bank details -->
+      <div class="neft-card" id="bank-card">
+        <div class="step-tag">Step 1 &middot; Add us as a beneficiary</div>
+        <div class="neft-title">Bank Transfer — NEFT / IMPS / RTGS</div>
+        <div class="neft-sub">Transfer to our Axis Bank current account from any bank app. A new beneficiary can take 30 minutes to a day to become active, so you may need to come back to step 2.</div>
+        <div class="neft-row">
+          <span class="neft-key">Account Name</span>
+          <span class="neft-val" data-bank="account_name">Choudhari EduHealth India Foundation</span>
+          <button type="button" class="row-copy" data-copy="account_name" aria-label="Copy account name">Copy</button>
+        </div>
+        <div class="neft-row">
+          <span class="neft-key">Account Number</span>
+          <span class="neft-val highlight" data-bank="account_no">925010038947028</span>
+          <button type="button" class="row-copy" data-copy="account_no" aria-label="Copy account number">Copy</button>
+        </div>
+        <div class="neft-row">
+          <span class="neft-key">IFSC Code</span>
+          <span class="neft-val highlight" data-bank="ifsc">UTIB0003099</span>
+          <button type="button" class="row-copy" data-copy="ifsc" aria-label="Copy IFSC code">Copy</button>
+        </div>
+        <div class="neft-row">
+          <span class="neft-key">Bank &amp; Branch</span>
+          <span class="neft-val" data-bank="bank_branch">Axis Bank, Gadge Nagar, Amravati</span>
+        </div>
+        <div class="neft-row">
+          <span class="neft-key">Account Type</span>
+          <span class="neft-val" data-bank="account_type">Current Account</span>
+        </div>
+        <button type="button" class="neft-copy-all" id="copy-all">📋 Copy all bank details</button>
+        <div class="step-tag step-2">Step 2 &middot; Transfer</div>
+        <div class="neft-note">Send any amount from your bank app and keep the <strong>UTR / transaction reference</strong> it shows. You will need it in step 3.</div>
+      </div>
+
+      <!-- UPI: switches on when the trust's UPI ID is live -->
+      <div class="upi-card" id="upi-card">
+        <div class="upi-icon">📱</div>
+        <div class="upi-title">Pay via UPI</div>
+        <div class="upi-sub">Use any UPI app — GPay, PhonePe, Paytm, BHIM — to donate instantly. Works 24×7, any amount.</div>
+        <div class="upi-id-box">
+          <div class="upi-id-value placeholder" id="upi-soon">Coming soon — use bank transfer for now</div>
+          <button type="button" class="upi-choose" id="upi-choose" hidden>Pay by UPI</button>
+        </div>
+        <div class="upi-apps">
+          <span class="upi-app-tag">Google Pay</span>
+          <span class="upi-app-tag">PhonePe</span>
+          <span class="upi-app-tag">Paytm</span>
+          <span class="upi-app-tag">BHIM</span>
+          <span class="upi-app-tag">Any UPI App</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Step 3: the donor's details -->
+    <div class="direct-form-card" id="direct-form-card">
+      <div class="step-tag dark">Step 3 &middot; Get your 80G receipt</div>
+      <h3 class="direct-form-h">Tell us about your gift</h3>
+      <p class="direct-form-sub">The Income Tax Department needs the donor's PAN and address for every donation we report. Fill this in after you have transferred, using the details your bank app shows.</p>
+
+      <div id="direct-config-note" class="direct-banner" hidden></div>
+
+      <form id="direct-form" novalidate>
+        <div class="form-field" id="mode-field" hidden>
+          <label class="form-label">How are you giving?</label>
+          <div class="mode-row">
+            <label class="mode-opt"><input type="radio" name="mode" value="bank" checked> I have already transferred</label>
+            <label class="mode-opt"><input type="radio" name="mode" value="upi"> I want to pay now by UPI</label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="f-name">Full name (as on your PAN card)</label>
+          <input class="form-input" id="f-name" name="donor_name" type="text" autocomplete="name" maxlength="200">
+          <div class="field-err" data-err="donor_name" hidden></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="f-pan">PAN</label>
+            <input class="form-input" id="f-pan" name="pan" type="text" autocomplete="off" autocapitalize="characters" maxlength="10" placeholder="ABCPS1234D">
+            <div class="field-err" data-err="pan" hidden></div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-mobile">Mobile (WhatsApp)</label>
+            <input class="form-input" id="f-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="16" placeholder="98765 43210">
+            <div class="field-err" data-err="mobile" hidden></div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="f-address">Address</label>
+          <textarea class="form-input textarea" id="f-address" name="address" rows="2" autocomplete="street-address" maxlength="600"></textarea>
+          <div class="field-err" data-err="address" hidden></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="f-pin">Pincode</label>
+            <input class="form-input" id="f-pin" name="pincode" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="444603">
+            <div class="field-err" data-err="pincode" hidden></div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-amount">Amount (₹)</label>
+            <input class="form-input" id="f-amount" name="amount_rupees" type="text" inputmode="numeric" maxlength="9" placeholder="5000">
+            <div class="field-err" data-err="amount_rupees" hidden></div>
+          </div>
+        </div>
+        <div class="form-row" id="paid-fields">
+          <div class="form-field">
+            <label class="form-label" for="f-paid">Date of transfer</label>
+            <input class="form-input" id="f-paid" name="paid_on" type="date">
+            <div class="field-err" data-err="paid_on" hidden></div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-utr">UTR / transaction reference</label>
+            <input class="form-input" id="f-utr" name="utr" type="text" autocomplete="off" autocapitalize="characters" maxlength="40" placeholder="e.g. 412345678901">
+            <div class="field-err" data-err="utr" hidden></div>
+          </div>
+        </div>
+        <div class="field-hint" id="utr-hint">Find the UTR in your bank app under the payment's details — it may be called UTR, Ref No., Transaction ID or RRN. Letters and numbers only, 6 to 35 characters.</div>
+        <div class="form-field">
+          <label class="form-label" for="f-type">Your gift is for</label>
+          <select class="form-select" id="f-type" name="donation_type">
+            <option value="SG">Raktify</option>
+            <option value="VC">General</option>
+          </select>
+          <div class="field-err" data-err="donation_type" hidden></div>
+        </div>
+        <div class="form-field consent-field">
+          <label class="consent-label">
+            <input type="checkbox" name="consent" id="f-consent">
+            <span>I agree that the trust may store my name, PAN, address and mobile to issue my 80G receipt and report my donation to the Income Tax Department. <a href="privacy.html" target="_blank" rel="noopener">How we protect it</a>.</span>
+          </label>
+          <div class="field-err" data-err="consent" hidden></div>
+        </div>
+
+        <div class="direct-banner error" id="direct-status" role="alert" hidden></div>
+        <button class="form-submit" id="direct-submit" type="submit">Submit and get my receipt</button>
+        <div class="form-note">Your details go straight to the trust's own donor records. They are never sent to a form-mailing service or shared by email.</div>
+      </form>
+
+      <!-- Done: bank transfer -->
+      <div class="direct-done" id="direct-done" hidden>
+        <div class="form-success-icon">✅</div>
+        <div class="form-success-title">Thank you — we have your details</div>
+        <div class="form-success-desc">Your reference is <strong class="ref" id="done-ref"></strong>. Your 80G receipt comes on WhatsApp once we see the money in our bank statement, usually within a few working days.</div>
+        <div class="direct-banner" id="done-company" hidden>The PAN you gave is not an individual's. The receipt will be in the name on that PAN.</div>
+      </div>
+
+      <!-- UPI: pay now -->
+      <div class="direct-done" id="upi-pay" hidden>
+        <div class="form-success-title">Pay <span id="upi-amount"></span> by UPI</div>
+        <div class="form-success-desc">Reference <strong class="ref" id="upi-ref"></strong>. Pay to <strong id="upi-payee"></strong>.</div>
+        <div class="upi-pay-grid">
+          <img id="upi-qr" alt="UPI QR code" width="220" height="220">
+          <div>
+            <a class="form-submit upi-open" id="upi-open" href="#" hidden>Open my UPI app</a>
+            <div class="upi-id-line"><span id="upi-id"></span> <button type="button" class="row-copy dark" id="upi-copy-id">Copy UPI ID</button></div>
+          </div>
+        </div>
+        <div class="direct-banner" id="upi-company" hidden>The PAN you gave is not an individual's. The receipt will be in the name on that PAN.</div>
+        <form id="utr-form" novalidate class="utr-form">
+          <div class="form-label">Paid? Add your UTR so we can match your payment.</div>
+          <div class="form-row">
+            <div class="form-field">
+              <input class="form-input" name="utr" type="text" autocomplete="off" autocapitalize="characters" maxlength="40" placeholder="UTR / transaction reference" aria-label="UTR">
+              <div class="field-err" data-err="utr2" hidden></div>
+            </div>
+            <div class="form-field">
+              <input class="form-input" name="paid_on" type="date" aria-label="Date of payment">
+              <div class="field-err" data-err="paid_on2" hidden></div>
+            </div>
+          </div>
+          <div class="direct-banner error" id="utr-status" role="alert" hidden></div>
+          <button class="form-submit" id="utr-submit" type="submit">Add my UTR</button>
+        </form>
+        <div class="form-success-desc" id="utr-done" hidden>Thank you. Your UTR is saved. Your 80G receipt comes on WhatsApp once we see the money in our bank statement.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- CAMPAIGN CARDS -->
 <section class="section campaigns-section">
   <div class="section-inner">
@@ -312,70 +566,6 @@
   </div>
 </section>
 
-<!-- DIRECT TRANSFER -->
-<section class="section transfer-section" id="direct-transfer">
-  <div class="section-inner">
-    <div class="section-label">Direct Transfer</div>
-    <h2 class="section-h">Prefer to transfer directly?</h2>
-    <p class="section-sub">You can donate directly via UPI or bank transfer. Please email us at <a href="mailto:contact@choudhari.ngo" style="color:var(--blue);font-weight:600;">contact@choudhari.ngo</a> after transferring so we can issue your 80G receipt promptly.</p>
-
-    <div class="transfer-grid">
-
-      <!-- UPI -->
-      <div class="upi-card">
-        <div class="upi-icon">📱</div>
-        <div class="upi-title">Pay via UPI</div>
-        <div class="upi-sub">Use any UPI app — GPay, PhonePe, Paytm, BHIM — to donate instantly. Works 24×7, any amount.</div>
-        <div class="upi-id-box">
-          <div class="upi-id-label">UPI ID</div>
-          <div class="upi-id-value placeholder">Coming soon — use bank transfer for now</div>
-        </div>
-        <div class="upi-apps">
-          <span class="upi-app-tag">Google Pay</span>
-          <span class="upi-app-tag">PhonePe</span>
-          <span class="upi-app-tag">Paytm</span>
-          <span class="upi-app-tag">BHIM</span>
-          <span class="upi-app-tag">Any UPI App</span>
-        </div>
-        <div style="margin-top:20px; font-size:13px; color:var(--gray-400); line-height:1.65;">
-          After payment, email <a href="mailto:contact@choudhari.ngo" style="color:var(--blue); font-weight:600;">contact@choudhari.ngo</a> with your name, amount, UTR number, and PAN to receive your 80G receipt.
-        </div>
-      </div>
-
-      <!-- NEFT / Bank Transfer -->
-      <div class="neft-card">
-        <div class="neft-title">Bank Transfer — NEFT / RTGS / IMPS</div>
-        <div class="neft-sub">Transfer directly to our Axis Bank account. Suitable for larger donations, corporate cheques, and institutional transfers.</div>
-        <div class="neft-row">
-          <span class="neft-key">Account Name</span>
-          <span class="neft-val">Choudhari EduHealth India Foundation</span>
-        </div>
-        <div class="neft-row">
-          <span class="neft-key">Account Number</span>
-          <span class="neft-val highlight">925010038947028</span>
-        </div>
-        <div class="neft-row">
-          <span class="neft-key">IFSC Code</span>
-          <span class="neft-val highlight">UTIB0003099</span>
-        </div>
-        <div class="neft-row">
-          <span class="neft-key">Bank &amp; Branch</span>
-          <span class="neft-val">Axis Bank<br>Gadge Nagar, Amravati</span>
-        </div>
-        <div class="neft-row">
-          <span class="neft-key">Account Type</span>
-          <span class="neft-val">Current Account</span>
-        </div>
-        <button class="neft-copy-all" onclick="copyBankDetails()">📋 Copy Bank Details</button>
-        <div style="margin-top:16px; font-size:12px; color:rgba(255,255,255,0.4); line-height:1.65;">
-          After transfer, email <a href="mailto:contact@choudhari.ngo" style="color:var(--blue-mid);">contact@choudhari.ngo</a> with your name, amount, UTR/transaction ref, and PAN for your 80G receipt.
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- 80G TAX BENEFIT -->
 <section class="tax-section">
   <div class="tax-inner">
@@ -397,7 +587,7 @@
       </div>
       <div class="tax-card">
         <div class="tax-card-num">Auto</div>
-        <div class="tax-card-label">Give.do donations receive an 80G receipt automatically. Direct transfers — email us with your PAN.</div>
+        <div class="tax-card-label">Give.do donations receive an 80G receipt automatically. Direct transfers — fill the short form above and your receipt follows.</div>
       </div>
     </div>
     <div class="tax-cred">
@@ -456,7 +646,7 @@
     <div style="margin-top:32px;">
       <div class="faq-item">
         <div class="faq-q">How do I get my 80G receipt? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">If you donate via Give.do, your 80G receipt is issued automatically by the platform after your donation. If you transfer directly via UPI or bank transfer, email us at <a href="mailto:contact@choudhari.ngo" style="color:var(--blue);">contact@choudhari.ngo</a> with your name, PAN number, transaction reference, and amount — we'll issue your receipt within 3 working days.</div>
+        <div class="faq-a">If you donate via Give.do, your 80G receipt is issued automatically by the platform after your donation. If you transfer directly to our bank account, fill the <a href="#direct" style="color:var(--blue);">short form in the Direct Transfer section</a> with your name, PAN, address, amount and the UTR from your bank app. Once we see the money in our bank statement, your receipt arrives on WhatsApp.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Is my donation really tax deductible? <span class="faq-arrow">+</span></div>
@@ -464,7 +654,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">Can I donate in someone's name or as a gift? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">Yes — email us at <a href="mailto:contact@choudhari.ngo" style="color:var(--blue);">contact@choudhari.ngo</a> after making your donation with the name and details you'd like acknowledged. We can also send a personalised acknowledgement letter to the intended recipient if you share their contact.</div>
+        <div class="faq-a">Yes — email us at <a href="mailto:contact@choudhari.ngo" style="color:var(--blue);">contact@choudhari.ngo</a> after making your donation with the name you'd like acknowledged. The 80G receipt itself is issued to the person whose PAN you give in the form. We can also send a personalised acknowledgement letter to the intended recipient if you share their contact.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Can I set up a recurring monthly donation? <span class="faq-arrow">+</span></div>
@@ -472,7 +662,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">How do I donate specifically to Raktify? <span class="faq-arrow">+</span></div>
-        <div class="faq-a">Raktify has its own live <a href="https://r.give.do/JapPvIUZ" target="_blank" rel="noopener" style="color:var(--red);">Give.do campaign</a> — donations there are earmarked to the Raktify blood-donor network and receive an automatic 80G receipt. You can also use direct bank transfer or UPI; just mention "Raktify" in your payment remarks and email us so we can earmark your contribution and issue your receipt.</div>
+        <div class="faq-a">Raktify has its own live <a href="https://r.give.do/JapPvIUZ" target="_blank" rel="noopener" style="color:var(--red);">Give.do campaign</a> — donations there are earmarked to the Raktify blood-donor network and receive an automatic 80G receipt. You can also use direct bank transfer: choose "Raktify" in the <a href="#direct" style="color:var(--blue);">Direct Transfer form</a> and your contribution is earmarked for it.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Can international donors contribute? <span class="faq-arrow">+</span></div>
@@ -504,6 +694,7 @@
           <li><a href="raktify.html#register">Register as a Donor</a></li>
           <li><a href="csr-partnership.html">CSR Partnership</a></li>
           <li><a href="donate.html">All Ways to Give</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </div>
       <div>
@@ -533,20 +724,6 @@
     });
   });
 
-  // Copy bank details
-  function copyBankDetails() {
-    const details = `Choudhari EduHealth India Foundation
-Account Number: 925010038947028
-IFSC Code: UTIB0003099
-Bank: Axis Bank, Gadge Nagar, Amravati
-PAN: AAMCC7204M`;
-    navigator.clipboard.writeText(details).then(() => {
-      const btn = document.querySelector('.neft-copy-all');
-      btn.textContent = '✅ Copied!';
-      setTimeout(() => btn.textContent = '📋 Copy Bank Details', 2500);
-    });
-  }
-
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
@@ -555,5 +732,6 @@ PAN: AAMCC7204M`;
     });
   });
 </script>
+<script src="donate-direct.js"></script>
 </body>
 </html>
